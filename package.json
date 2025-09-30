@@ -1,0 +1,14 @@
+{
+  "name": "tegene-portfolio",
+  "version": "1.0.0",
+  "description": "Tegene's Portfolio Website",
+  "main": "index.html",
+  "scripts": {
+    "start": "python -m http.server 8000",
+    "build": "echo 'No build process needed'",
+    "dev": "python -m http.server 8000"
+  },
+  "keywords": ["portfolio", "website", "frontend"],
+  "author": "Tegene",
+  "license": "MIT"
+}

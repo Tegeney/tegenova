@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mobile Menu Test</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: Arial, sans-serif;
+        }
+        
+        .test-container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .mobile-nav-toggle {
+            display: block;
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+        }
+        
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100vh;
+            background: #f8f9fa;
+            z-index: 1000;
+            padding: 20px;
+            transition: left 0.3s ease;
+        }
+        
+        .sidebar.active {
+            left: 0;
+        }
+        
+        .mobile-close-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2rem;
+        }
+        
+        .nav-menu {
+            margin-top: 60px;
+        }
+        
+        .nav-item {
+            display: block;
+            padding: 15px 20px;
+            margin-bottom: 10px;
+            background: white;
+            border-radius: 5px;
+            text-decoration: none;
+            color: #333;
+        }
+        
+        .test-info {
+            background: #e9ecef;
+            padding: 20px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>Mobile Menu Test</h1>
+        
+        <div class="test-info">
+            <h3>Instructions:</h3>
+            <ol>
+                <li>Resize your browser window to mobile width (under 768px)</li>
+                <li>Click the "Menu" button below</li>
+                <li>The sidebar should slide in from the left</li>
+                <li>Click the X button or outside the menu to close it</li>
+            </ol>
+        </div>
+        
+        <button class="mobile-nav-toggle" id="mobileNavToggle">
+            <i>☰</i> Menu
+        </button>
+        
+        <div class="sidebar" id="sidebar">
+            <button class="mobile-close-btn" id="mobileCloseBtn">
+                <i>×</i>
+            </button>
+            
+            <div class="nav-menu">
+                <a href="#" class="nav-item">Dashboard</a>
+                <a href="#" class="nav-item">Profile</a>
+                <a href="#" class="nav-item">Projects</a>
+                <a href="#" class="nav-item">Skills</a>
+                <a href="#" class="nav-item">Settings</a>
+            </div>
+        </div>
+        
+        <div class="content">
+            <h2>Test Content</h2>
+            <p>This is test content to verify the mobile menu works properly.</p>
+            <p>Try resizing your browser window to see the mobile menu in action.</p>
+        </div>
+    </div>
+
+    <script>
+        const mobileNavToggle = document.getElementById('mobileNavToggle');
+        const sidebar = document.getElementById('sidebar');
+        const mobileCloseBtn = document.getElementById('mobileCloseBtn');
+        
+        console.log('Mobile nav toggle found:', !!mobileNavToggle);
+        console.log('Sidebar found:', !!sidebar);
+        console.log('Close button found:', !!mobileCloseBtn);
+        
+        function toggleMobileNav() {
+            console.log('Toggle clicked');
+            if (sidebar) {
+                sidebar.classList.toggle('active');
+                console.log('Sidebar classes:', sidebar.className);
+                
+                if (sidebar.classList.contains('active')) {
+                    mobileNavToggle.innerHTML = '<i>×</i> Close';
+                    console.log('Menu opened');
+                } else {
+                    mobileNavToggle.innerHTML = '<i>☰</i> Menu';
+                    console.log('Menu closed');
+                }
+            }
+        }
+        
+        function closeMobileNav() {
+            console.log('Close clicked');
+            if (sidebar) {
+                sidebar.classList.remove('active');
+                mobileNavToggle.innerHTML = '<i>☰</i> Menu';
+                console.log('Menu closed');
+            }
+        }
+        
+        if (mobileNavToggle) {
+            mobileNavToggle.addEventListener('click', (e) => {
+                e.preventDefault();
+                console.log('Toggle button clicked');
+                toggleMobileNav();
+            });
+        }
+        
+        if (mobileCloseBtn) {
+            mobileCloseBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                console.log('Close button clicked');
+                closeMobileNav();
+            });
+        }
+        
+        // Close when clicking outside
+        document.addEventListener('click', (e) => {
+            if (sidebar && sidebar.classList.contains('active') && 
+                !sidebar.contains(e.target) && 
+                !mobileNavToggle.contains(e.target)) {
+                closeMobileNav();
+            }
+        });
+        
+        // Close when clicking nav items
+        const navItems = document.querySelectorAll('.nav-item');
+        navItems.forEach(item => {
+            item.addEventListener('click', (e) => {
+                e.preventDefault();
+                closeMobileNav();
+            });
+        });
+    </script>
+</body>
+</html>
